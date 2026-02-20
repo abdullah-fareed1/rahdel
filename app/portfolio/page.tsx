@@ -45,15 +45,17 @@ const filters = [
 export default function PortfolioPage() {
   return (
     <>
+     <div style={{ height: '120px', width: '100%', display: 'block', clear: 'both' }} />
+
       {/* Hero Section */}
-      <section className="pt-32 pb-20 bg-gradient-to-br from-[var(--color-tropical-teal-50)] via-white to-[var(--color-pearl-aqua-50)] relative overflow-hidden">
-        <div className="absolute top-20 right-10 w-80 h-80 bg-[var(--color-tropical-teal-100)] rounded-full blur-3xl opacity-30" />
-        <div className="absolute bottom-10 left-10 w-96 h-96 bg-[var(--color-pearl-aqua-100)] rounded-full blur-3xl opacity-30" />
+      <section className="pb-20 bg-gradient-to-br from-[var(--color-shadow-grey-0)] to-white relative overflow-hidden">
+        <div className="absolute top-20 right-10 w-80 h-80 bg-[var(--color-tropical-teal-100)] rounded-full blur-3xl opacity-20" />
+        <div className="absolute bottom-10 left-70 w-96 h-96 bg-[var(--color-pearl-aqua-100)] rounded-full blur-3xl opacity-45" />
         
         <div className="container relative z-10">
           <div className="max-w-3xl">
             <div className="accent-line mb-6" />
-            <h1 className="heading-xl mb-6">Our Work</h1>
+            <h1 className="heading-xl mb-[10px]">Our Work</h1>
             <p className="text-lg text-[var(--color-shadow-grey-600)]">
               Real projects. Real results. Here's what we've built for businesses like yours.
             </p>
@@ -62,18 +64,20 @@ export default function PortfolioPage() {
       </section>
 
       {/* Filter Section */}
-      <section className="py-8 bg-white border-b border-[var(--color-shadow-grey-100)] sticky top-20 z-40">
+      
+      <section className="pt-3 pb-3 bg-white border-b border-[var(--color-shadow-grey-100)] sticky top-20 z-40">
         <div className="container">
-          <div className="flex flex-wrap gap-3 justify-center">
+          <div className="flex flex-wrap gap-2 justify-center">
             {filters.map((filter, index) => (
               <button
                 key={filter}
-                className={`px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+                className={` flex items-center justify-center min-h-[30px] min-w-[120px] px-8 py-3 rounded-full text-base font-medium transition-all duration-300 ${
                   index === 0
                     ? 'bg-[var(--color-pearl-aqua-500)] text-white'
                     : 'bg-[var(--color-shadow-grey-100)] text-[var(--color-shadow-grey-600)] hover:bg-[var(--color-pearl-aqua-100)] hover:text-[var(--color-pearl-aqua-700)]'
                 }`}
               >
+                
                 {filter}
               </button>
             ))}

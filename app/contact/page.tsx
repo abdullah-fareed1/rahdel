@@ -64,9 +64,12 @@ export default function ContactPage() {
   return (
     <>
       {/* Hero Section */}
-      <section className="pt-32 pb-20 bg-gradient-to-br from-[var(--color-pearl-aqua-50)] via-white to-[var(--color-mint-cream-50)] relative overflow-hidden">
-        <div className="absolute top-20 left-10 w-80 h-80 bg-[var(--color-pearl-aqua-100)] rounded-full blur-3xl opacity-30" />
-        <div className="absolute bottom-10 right-10 w-96 h-96 bg-[var(--color-mint-cream-100)] rounded-full blur-3xl opacity-30" />
+      <div style={{ height: '120px', width: '100%', display: 'block', clear: 'both' }} />
+
+      {/* Hero Section */}
+      <section className="pb-20 bg-gradient-to-br from-[var(--color-shadow-grey-0)] to-white relative overflow-hidden">
+        <div className="absolute top-20 right-10 w-80 h-80 bg-[var(--color-tropical-teal-100)] rounded-full blur-3xl opacity-20" />
+        <div className="absolute bottom-10 left-70 w-96 h-96 bg-[var(--color-pearl-aqua-100)] rounded-full blur-3xl opacity-45" />
         
         <div className="container relative z-10">
           <div className="max-w-3xl">
