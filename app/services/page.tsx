@@ -133,12 +133,14 @@ const services = [
 export default function ServicesPage() {
   return (
     <>
+      <div style={{ height: '120px', width: '100%', display: 'block', clear: 'both' }} />
+
       {/* Hero Section */}
-      <section className="pt-32 pb-20 bg-gradient-to-br from-[var(--color-shadow-grey-50)] to-white relative overflow-hidden">
-        <div className="absolute top-20 right-0 w-96 h-96 bg-[var(--color-pearl-aqua-100)] rounded-full blur-3xl opacity-40" />
-        <div className="absolute bottom-0 left-0 w-72 h-72 bg-[var(--color-mint-cream-100)] rounded-full blur-3xl opacity-40" />
+      <section className="pb-20 bg-gradient-to-br from-[var(--color-shadow-grey-0)] to-white relative overflow-hidden">
+        <div className="absolute top-20 right-10 w-80 h-80 bg-[var(--color-tropical-teal-100)] rounded-full blur-3xl opacity-20" />
+        <div className="absolute bottom-10 left-70 w-96 h-96 bg-[var(--color-pearl-aqua-100)] rounded-full blur-3xl opacity-45" />
         
-        <div className="container relative z-10">
+        <div className="container relative z-0">
           <div className="max-w-3xl">
             <div className="accent-line mb-6" />
             <h1 className="heading-xl mb-6">Our Services</h1>
@@ -149,65 +151,66 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* Services List */}
+      {/* Services List (Clean Border + Hover Effect) */}
       <section className="section bg-white">
         <div className="container">
-          <div className="space-y-16">
-            {services.map((service, index) => (
-              <div
-                key={service.title}
-                className={`flex flex-col lg:flex-row gap-12 items-start ${
-                  index % 2 === 1 ? 'lg:flex-row-reverse' : ''
-                }`}
+          {/* gap-8 creates perfect spacing between the bordered items */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10 ">
+            {services.map((service) => (
+              <div 
+                key={service.title} 
+                className="flex flex-col h-full p-16 lg:p-10 rounded-3xl border border-[var(--color-shadow-grey-200)] bg-white transition-all duration-300 hover:border-[var(--color-pearl-aqua-500)] hover:shadow-2xl hover:shadow-[var(--color-pearl-aqua-100)] hover:-translate-y-2"
               >
-                {/* Content */}
-                <div className="flex-1">
-                  <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[var(--color-pearl-aqua-100)] to-[var(--color-mint-cream-100)] flex items-center justify-center text-[var(--color-pearl-aqua-600)] mb-6">
-                    {service.icon}
-                  </div>
-                  <h2 className="heading-md mb-4">{service.title}</h2>
-                  <p className="text-lg text-[var(--color-shadow-grey-600)] mb-6">
-                    {service.description}
-                  </p>
-                  <Link
-                    href={`/contact?service=${encodeURIComponent(service.title.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-'))}`}
-                    className="btn btn-primary"
-                  >
-                    Get a Quote
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                    </svg>
-                  </Link>
+                
+                {/* 1. Icon */}
+                <div className="w-16 h-16 rounded-3xl bg-gradient-to-br from-[var(--color-pearl-aqua-100)] to-[var(--color-mint-cream-100)] flex items-center justify-center text-[var(--color-pearl-aqua-600)] mb-6 transition-transform duration-300 group-hover:scale-110">
+                  {service.icon}
                 </div>
 
-                {/* Features Card */}
-                <div className="flex-1 w-full">
-                  <div className="bg-[var(--color-shadow-grey-50)] rounded-2xl p-8 border border-[var(--color-shadow-grey-100)]">
-                    <h3 className="font-semibold text-lg mb-6 text-[var(--color-shadow-grey-800)]">
-                      Key Features
-                    </h3>
-                    <ul className="space-y-4">
-                      {service.features.map((feature, i) => (
-                        <li key={i} className="flex items-start gap-3">
-                          <svg
-                            className="w-5 h-5 text-[var(--color-pearl-aqua-500)] mt-0.5 flex-shrink-0"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              strokeWidth={2}
-                              d="M5 13l4 4L19 7"
-                            />
-                          </svg>
-                          <span className="text-[var(--color-shadow-grey-700)]">{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+                {/* 2. Title & Description */}
+                <h2 className="heading-md mb-4">{service.title}</h2>
+                <p className="text-lg text-[var(--color-shadow-grey-600)] mb-8">
+                  {service.description}
+                </p>
+
+                {/* 3. Key Features */}
+                <div className="mb-10 flex-grow">
+                  <h3 className="font-semibold text-lg mb-4 text-[var(--color-shadow-grey-800)]">
+                    Key Features
+                  </h3>
+                  <ul className="space-y-3">
+                    {service.features.map((feature, i) => (
+                      <li key={i} className="flex items-start gap-3">
+                        <svg
+                          className="w-5 h-5 text-[var(--color-pearl-aqua-500)] mt-0.5 flex-shrink-0"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                        </svg>
+                        <span className="text-[var(--color-shadow-grey-700)]">
+                          {feature}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
+
+                {/* 4. Button */}
+                <Link
+                  href={`/contact?service=${encodeURIComponent(
+                    service.title.toLowerCase().replace(/ & /g, '-').replace(/ /g, '-')
+                  )}`}
+                  className="btn btn-primary w-fit mt-auto"
+                >
+                  Get a Quote
+                  <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                  </svg>
+                  <div className="rounded-3xl"> </div>
+                </Link>
+                
               </div>
             ))}
           </div>

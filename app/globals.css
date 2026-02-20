@@ -87,16 +87,13 @@
   src: url('https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap');
 }
 
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
+
 
 html {
   scroll-behavior: smooth;
 }
 
+@layer base{
 body {
   font-family: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   background-color: var(--background);
@@ -105,6 +102,9 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
+}
+
+@layer components{
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
@@ -464,4 +464,5 @@ body {
 .form-textarea {
   min-height: 150px;
   resize: vertical;
+}
 }
