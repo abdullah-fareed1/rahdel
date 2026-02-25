@@ -1,8 +1,8 @@
-'use client';
+"use client";
 
-import { useState, useEffect } from 'react';
-import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { useState, useEffect } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -13,41 +13,38 @@ export default function Navbar() {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
     };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   const navLinks = [
-    { href: '/', label: 'Home' },
-    { href: '/services', label: 'Services' },
-    { href: '/about', label: 'About' },
-    { href: '/portfolio', label: 'Portfolio' },
-    { href: '/contact', label: 'Contact' },
+    { href: "/", label: "Home" },
+    { href: "/services", label: "Services" },
+    { href: "/about", label: "About" },
+    { href: "/portfolio", label: "Portfolio" },
+    { href: "/contact", label: "Contact" },
   ];
 
   const isActive = (href: string) => {
-    if (href === '/') return pathname === '/';
+    if (href === "/") return pathname === "/";
     return pathname.startsWith(href);
   };
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-white/95 backdrop-blur-md shadow-sm'
-          : 'bg-transparent'
+        isScrolled ? "bg-white/95 backdrop-blur-md shadow-sm" : "bg-transparent"
       }`}
     >
       <nav className="container">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group">
-            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-[var(--color-pearl-aqua-500)] to-[var(--color-mint-cream-500)] flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
-              <span className="text-white font-bold text-lg">R</span>
-            </div>
-            <span className="font-bold text-lg text-[var(--color-shadow-grey-900)] hidden sm:block">
-              Rahdel
-            </span>
+            <img
+              src="/logo.svg"
+              alt="Rahdel Digital Solutions"
+              className="h-22 w-auto transition-transform duration-300 group-hover:scale-105"
+            />
           </Link>
 
           {/* Desktop Navigation */}
@@ -58,8 +55,8 @@ export default function Navbar() {
                 href={link.href}
                 className={`relative text-[0.9375rem] font-medium transition-colors duration-300 ${
                   isActive(link.href)
-                    ? 'text-[var(--color-pearl-aqua-600)]'
-                    : 'text-[var(--color-shadow-grey-600)] hover:text-[var(--color-shadow-grey-900)]'
+                    ? "text-[var(--color-pearl-aqua-600)]"
+                    : "text-[var(--color-shadow-grey-600)] hover:text-[var(--color-shadow-grey-900)]"
                 }`}
               >
                 {link.label}
@@ -85,17 +82,17 @@ export default function Navbar() {
           >
             <span
               className={`w-6 h-0.5 bg-[var(--color-shadow-grey-800)] transition-all duration-300 ${
-                isMobileMenuOpen ? 'rotate-45 translate-y-2' : ''
+                isMobileMenuOpen ? "rotate-45 translate-y-2" : ""
               }`}
             />
             <span
               className={`w-6 h-0.5 bg-[var(--color-shadow-grey-800)] transition-all duration-300 ${
-                isMobileMenuOpen ? 'opacity-0' : ''
+                isMobileMenuOpen ? "opacity-0" : ""
               }`}
             />
             <span
               className={`w-6 h-0.5 bg-[var(--color-shadow-grey-800)] transition-all duration-300 ${
-                isMobileMenuOpen ? '-rotate-45 -translate-y-2' : ''
+                isMobileMenuOpen ? "-rotate-45 -translate-y-2" : ""
               }`}
             />
           </button>
@@ -104,7 +101,7 @@ export default function Navbar() {
         {/* Mobile Menu */}
         <div
           className={`md:hidden overflow-hidden transition-all duration-300 ${
-            isMobileMenuOpen ? 'max-h-96 pb-6' : 'max-h-0'
+            isMobileMenuOpen ? "max-h-96 pb-6" : "max-h-0"
           }`}
         >
           <div className="flex flex-col gap-4 pt-4 border-t border-[var(--border-light)]">
@@ -115,8 +112,8 @@ export default function Navbar() {
                 onClick={() => setIsMobileMenuOpen(false)}
                 className={`text-base font-medium py-2 transition-colors duration-300 ${
                   isActive(link.href)
-                    ? 'text-[var(--color-pearl-aqua-600)]'
-                    : 'text-[var(--color-shadow-grey-600)]'
+                    ? "text-[var(--color-pearl-aqua-600)]"
+                    : "text-[var(--color-shadow-grey-600)]"
                 }`}
               >
                 {link.label}

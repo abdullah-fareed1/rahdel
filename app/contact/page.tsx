@@ -63,7 +63,7 @@ export default function ContactPage() {
 
   return (
     <>
-      {/* Hero Section */}
+      {/* Spacer for navbar */}
       <div style={{ height: '120px', width: '100%', display: 'block', clear: 'both' }} />
 
       {/* Hero Section */}
@@ -326,7 +326,14 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <p className="text-sm text-[var(--color-shadow-grey-500)] mb-1">Phone</p>
-                      <p className="text-[var(--color-shadow-grey-400)]">[To be updated]</p>
+                      <div className="flex flex-col gap-1">
+                        <a href="tel:+94761152225" className="text-[var(--color-shadow-grey-800)] font-medium hover:text-[var(--color-pearl-aqua-600)] transition-colors">
+                          +94 76 115 2225
+                        </a>
+                        <a href="tel:+94763831156" className="text-[var(--color-shadow-grey-800)] font-medium hover:text-[var(--color-pearl-aqua-600)] transition-colors">
+                          +94 76 383 1156
+                        </a>
+                      </div>
                     </div>
                   </div>
 
@@ -340,7 +347,11 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <p className="text-sm text-[var(--color-shadow-grey-500)] mb-1">Address</p>
-                      <p className="text-[var(--color-shadow-grey-400)]">[To be updated]</p>
+                      <p className="text-[var(--color-shadow-grey-800)] font-medium leading-relaxed">
+                        Sethsiri Mawatha,<br />
+                        Attidiya Rd, Ratmalana,<br />
+                        Sri Lanka
+                      </p>
                     </div>
                   </div>
                 </div>

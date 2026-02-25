@@ -170,40 +170,59 @@ export default function HomePage() {
         {/* Background Elements */}
         <div className="absolute inset-0 bg-gradient-to-br from-[var(--color-pearl-aqua-50)] via-white to-[var(--color-mint-cream-50)]" />
         <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-[var(--color-tropical-teal-50)] to-transparent opacity-50" />
-        
+
         {/* Decorative shapes */}
         <div className="absolute top-20 left-10 w-72 h-72 bg-[var(--color-pearl-aqua-200)] rounded-full blur-3xl opacity-30 animate-float" />
         <div className="absolute bottom-20 right-10 w-96 h-96 bg-[var(--color-mint-cream-200)] rounded-full blur-3xl opacity-30 animate-float" style={{ animationDelay: '1s' }} />
         <div className="absolute top-1/2 left-1/3 w-64 h-64 bg-[var(--color-tropical-teal-200)] rounded-full blur-3xl opacity-20 animate-float" style={{ animationDelay: '2s' }} />
 
         <div className="container relative z-10">
-          <div className="max-w-4xl">
-            <div className="animate-fade-in-up">
-              <span className="inline-block px-4 py-2 mb-6 text-sm font-medium text-[var(--color-pearl-aqua-700)] bg-[var(--color-pearl-aqua-100)] rounded-full">
-                Digital Agency from Sri Lanka
-              </span>
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+
+            {/* Left — Text Content */}
+            <div>
+              <div className="animate-fade-in-up">
+                <span className="inline-block px-4 py-2 mb-6 text-sm font-medium text-[var(--color-pearl-aqua-700)] bg-[var(--color-pearl-aqua-100)] rounded-full">
+                  Digital Agency from Sri Lanka
+                </span>
+              </div>
+
+              <h1 className="heading-xl mb-6 animate-fade-in-up delay-100" style={{ opacity: 0 }}>
+                We Build Software That{' '}
+                <span className="gradient-text">Runs Your Business</span>
+              </h1>
+
+              <p className="text-lg text-[var(--color-shadow-grey-600)] mb-10 max-w-xl animate-fade-in-up delay-200" style={{ opacity: 0 }}>
+                From POS systems to e-commerce stores, booking platforms to AI-powered tools — we develop custom digital solutions that help businesses operate smarter, serve customers better, and grow faster.
+              </p>
+
+              <div className="flex flex-wrap gap-4 animate-fade-in-up delay-300" style={{ opacity: 0 }}>
+                <Link href="#services" className="btn btn-primary">
+                  Explore Our Services
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  </svg>
+                </Link>
+                <Link href="/contact" className="btn btn-secondary">
+                  Get in Touch
+                </Link>
+              </div>
             </div>
-            
-            <h1 className="heading-xl mb-6 animate-fade-in-up delay-100" style={{ opacity: 0 }}>
-              We Build Software That{' '}
-              <span className="gradient-text">Runs Your Business</span>
-            </h1>
-            
-            <p className="text-lg text-[var(--color-shadow-grey-600)] mb-10 max-w-2xl animate-fade-in-up delay-200" style={{ opacity: 0 }}>
-              From POS systems to e-commerce stores, booking platforms to AI-powered tools — we develop custom digital solutions that help businesses operate smarter, serve customers better, and grow faster.
-            </p>
-            
-            <div className="flex flex-wrap gap-4 animate-fade-in-up delay-300" style={{ opacity: 0 }}>
-              <Link href="#services" className="btn btn-primary">
-                Explore Our Services
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </svg>
-              </Link>
-              <Link href="/contact" className="btn btn-secondary">
-                Get in Touch
-              </Link>
+
+            {/* Right — Hero Image */}
+            <div className="hidden lg:flex items-center justify-center animate-fade-in-up delay-200" style={{ opacity: 0 }}>
+              <div className="relative w-full" style={{ maxWidth: '180%', marginRight: '-25%' }}>
+                {/* Subtle glow behind the illustration */}
+                <div className="absolute inset-0 bg-gradient-to-br from-[var(--color-pearl-aqua-200)] to-[var(--color-mint-cream-200)] rounded-3xl blur-2xl opacity-40 scale-95" />
+                <img
+                  src="/hero-image.svg"
+                  alt="Team building digital solutions"
+                  className="relative w-full h-auto drop-shadow-xl animate-float"
+                  style={{ animationDelay: '0.5s' }}
+                />
+              </div>
             </div>
+
           </div>
         </div>
 
@@ -271,7 +290,7 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {whyChooseUs.map((item, index) => (
+            {whyChooseUs.map((item) => (
               <div key={item.title} className="flex gap-4">
                 <div className="w-12 h-12 rounded-lg bg-white flex items-center justify-center text-[var(--color-pearl-aqua-600)] shadow-sm flex-shrink-0">
                   {item.icon}
@@ -323,7 +342,7 @@ export default function HomePage() {
         <div className="absolute inset-0 opacity-5">
           <div className="absolute top-0 left-0 w-full h-full grid-pattern" />
         </div>
-        
+
         <div className="container relative z-10">
           <div className="text-center mb-16">
             <div className="accent-line mx-auto mb-6" />
@@ -331,7 +350,6 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* Placeholder testimonials */}
             {[1, 2, 3].map((i) => (
               <div key={i} className="bg-[var(--color-shadow-grey-900)] rounded-2xl p-8 border border-[var(--color-shadow-grey-800)]">
                 <div className="flex gap-1 mb-6">
@@ -359,7 +377,7 @@ export default function HomePage() {
         <div className="absolute inset-0 opacity-10">
           <div className="absolute top-0 left-0 w-full h-full dot-pattern" />
         </div>
-        
+
         <div className="container relative z-10 text-center">
           <h2 className="heading-lg text-white mb-6">Ready to digitize your business?</h2>
           <Link href="/contact" className="btn bg-white text-[var(--color-pearl-aqua-700)] hover:bg-[var(--color-shadow-grey-50)]">
